@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Aroma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* 🌿 RESET + BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fffdf8;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ✨ HERO SECTION */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated coffee steam effect */
+    .hero::before {
+      content: "☕";
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.1;
+      top: 20%;
+      left: 10%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: "☕";
+      position: absolute;
+      font-size: 6rem;
+      opacity: 0.1;
+      bottom: 20%;
+      right: 10%;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      backdrop-filter: blur(15px);
+      background: rgba(0, 0, 0, 0.3);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 1rem 5%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffcc00;
+      transition: all 0.3s ease;
+      text-shadow: 2px 2px 10px rgba(255, 204, 0, 0.5);
+    }
+
+    .logo:hover {
+      transform: scale(1.1) rotate(-5deg);
+      text-shadow: 2px 2px 15px rgba(255, 204, 0, 0.8);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ffcc00;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc00;
+      transform: translateY(-2px);
+    }
+
+    .hero-content {
+      animation: slideUp 1.5s ease;
+      z-index: 1;
+    }
+
+    .hero-content h2 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 15px rgba(0,0,0,0.7);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 3px 3px 15px rgba(0,0,0,0.7); }
+      50% { text-shadow: 3px 3px 25px rgba(255,204,0,0.5); }
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+      color: #eee;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ffcc00, #ffaa00);
+      color: #333;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 5px 25px rgba(255, 204, 0, 0.4);
+      transition: all 0.4s ease;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #333, #222);
+      color: #ffcc00;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 40px rgba(255, 204, 0, 0.6);
+    }
+
+    /* 🌟 SECTIONS */
+    section {
+      padding: 6rem 10%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      animation: fadeInUp 1s ease;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ffcc00, transparent);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: expand 1.5s ease;
+    }
+
+    @keyframes expand {
+      from { width: 0; }
+      to { width: 100px; }
+    }
+
+    .section-desc {
+      color: #555;
+      max-width: 700px;
+      margin: 2rem auto 4rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    /* ☕ MENU SECTION */
+    .menu-section {
+      background: linear-gradient(135deg, #fff8e1 0%, #ffe6cc 100%);
+      position: relative;
+    }
+
+    .menu-items {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 25px;
+      width: 320px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+      position: relative;
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,204,0,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.95);
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.15);
+      filter: brightness(1.1);
+    }
+
+    .menu-card h3 {
+      margin: 1.5rem 0 0.7rem;
+      color: #333;
+      font-size: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-card p {
+      padding: 0 1.5rem 2rem;
+      color: #666;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(255, 204, 0, 0.3);
+    }
+
+    /* 🍰 GALLERY SECTION */
+    .gallery-section {
+      background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      opacity: 0;
+      transform: scale(0.8) rotate(-5deg);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .gallery-grid img.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      filter: brightness(1.1) saturate(1.2);
+      z-index: 2;
+    }
+
+    /* 📞 CONTACT */
+    .contact-section {
+      background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: "☕";
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.03;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .contact-section p {
+      margin: 0.8rem 0;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-section p:hover {
+      color: #ffcc00;
+      transform: translateX(10px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #888;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* 🡅 BACK TO TOP BUTTON */
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #ffcc00, #ffaa00);
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255, 204, 0, 0.4);
+      display: none;
+      transition: all 0.4s ease;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #333;
+      z-index: 999;
+    }
+
+    #topBtn:hover {
+      background: linear-gradient(135deg, #333, #222);
+      color: #ffcc00;
+      transform: scale(1.2) rotate(360deg);
+      box-shadow: 0 8px 30px rgba(255, 204, 0, 0.6);
+    }
+
+    /* 🎞️ ANIMATIONS */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(80px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content h2 {
+        font-size: 2.5rem;
+      }
+      
+      .nav-links {
+        gap: 1rem;
+      }
+      
+      section {
+        padding: 4rem 5%;
+      }
+      
+      .menu-card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <h1 class="logo">☕ Café Aroma</h1>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h2>Fresh Brews. Cozy Vibes.</h2>
+      <p>Welcome to Café Aroma — your neighborhood escape for handcrafted coffee, warm pastries, and genuine smiles.
+      We blend rich flavors with comforting ambiance to make every visit feel like home.</p>
+      <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+  </header>
+
+  <section id="menu" class="menu-section">
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-desc">
+      From bold espresso shots to delicate pastries, our menu celebrates the perfect harmony of flavor, aroma, and texture.
+      Crafted by our passionate baristas and bakers, each item is made with love and local ingredients.
+    </p>
+
+    <div class="menu-items">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&q=80" alt="Espresso">
+        <h3>Espresso</h3>
+        <p>Strong and bold — the soul of coffee, served pure and intense.</p>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80" alt="Cappuccino">
+        <h3>Cappuccino</h3>
+        <p>A creamy classic topped with frothy perfection and chocolate dust.</p>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80" alt="Croissant">
+        <h3>Butter Croissant</h3>
+        <p>Flaky, golden, and irresistible — straight from our morning oven.</p>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=800&q=80" alt="Iced Latte">
+        <h3>Iced Latte</h3>
+        <p>Cool, creamy, and refreshing — perfect for sunny afternoons.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section">
+    <h2 class="section-title">Our Signature Dishes</h2>
+    <p class="section-desc">
+      Take a peek into our kitchen creations — from freshly brewed coffees to delectable desserts that make your taste buds dance.
+      Every dish is plated with passion and served with a smile.
+    </p>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Coffee Art">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="Cappuccino">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80" alt="Coffee Beans">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Delicious Cake">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80" alt="Pancakes">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="Croissants">
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Visit or Contact Us</h2>
+    <p class="section-desc">
+      Whether you want to enjoy a peaceful morning brew or celebrate an evening with friends, Café Aroma is always ready to welcome you.
+      Drop by or reach out to us — we'd love to hear from you!
+    </p>
+    <p>📍 123 Coffee Street, Brewtown</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉️ hello@cafearoma.com</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Café Aroma | Crafted with ❤️ and Coffee</p>
+  </footer>
+
+  <button id="topBtn">↑</button>
+
+  <script>
+    // Enhanced scroll-trigger animations with staggered effect
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("show");
+          }, index * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.menu-card, .gallery-grid img').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Back to top button with smooth animation
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 400) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    });
+    
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // Add parallax effect to hero
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero && scrolled < window.innerHeight) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
